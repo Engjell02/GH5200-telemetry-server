@@ -114,7 +114,3 @@ All decoded records are saved to a local SQLite database (`gh5200.db`), in a `te
 - [x] Device model identification + IO mapping
 - [ ] Real GH5200 hardware integration
 - [ ] Optional: forward decoded data to ThingsBoard or another platform
-
-## License
-
-MIT (or your choice)
