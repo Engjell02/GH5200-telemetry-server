@@ -58,7 +58,7 @@ gh5200-telemetry-server/
 ## Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/gh5200-telemetry-server.git
+git clone https://github.com/Engjell02/GH5200-telemetry-server.git
 cd gh5200-telemetry-server
 npm install
 ```
