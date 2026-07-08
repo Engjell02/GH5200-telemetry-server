@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Database (contains your test/real telemetry data — don't publish it)
+gh5200.db
+
+# Environment secrets (tunnel URLs, tokens, etc. if you add any later)
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
