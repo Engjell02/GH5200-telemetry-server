@@ -1,7 +1,7 @@
 const net = require("net");
 
-const HOST = "jwqpd-31-11-75-118.run.pinggy-free.link"; 
-const PORT = 44209;
+const HOST = "wokfk-77-28-217-117.run.pinggy-free.link"; 
+const PORT = 43115;
 
 const imeiPacket = Buffer.from("000F333532303933303839393939393939", "hex");
 

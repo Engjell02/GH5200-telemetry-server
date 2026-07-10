@@ -1,8 +1,8 @@
 const net = require("net");
 const { encodeCodec8Extended } = require("./encoder");
 
-const HOST = "jwqpd-31-11-75-118.run.pinggy-free.link"; 
-const PORT = 44209;
+const HOST = "dixyo-31-11-88-51.run.pinggy-free.link"; 
+const PORT = 39543;
 const IMEI = "352093089999999";
 const SEND_INTERVAL_MS = 10000; // send new GPS data every 10 seconds
 

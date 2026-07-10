@@ -3,6 +3,7 @@ const { decodeCodec8Extended } = require("../decoder/codec8e");
 const { insertRecord } = require("../db/database");
 const { getModelByImei } = require("../config/deviceRegistry");
 const { mapIoElements } = require("../mappers");
+const { sendTelemetry } = require("../thingsboard/sender");
 
 const PORT = 5000;
 
@@ -12,7 +13,7 @@ const server = net.createServer((socket) => {
   let imeiReceived = false;
   let imei = null;
 
-  socket.on("data", (data) => {
+  socket.on("data", async (data) => {
     console.log("Received data (hex):", data.toString("hex"));
 
     if (!imeiReceived) {
@@ -27,6 +28,13 @@ const server = net.createServer((socket) => {
     } else {
       try {
         const decoded = decodeCodec8Extended(data);
+        decoded.records = decoded.records.filter(record => {
+          const isValidTime = new Date(record.timestamp).getFullYear() > 2020;
+          if (!isValidTime) {
+            console.log(`Skipping record with invalid pre-fix timestamp: ${record.timestamp}`);
+          }
+          return isValidTime;
+        });
         const model = getModelByImei(imei);
         decoded.records.forEach(record => {
             record.mappedIo = mapIoElements(model, record.io);
@@ -37,6 +45,9 @@ const server = net.createServer((socket) => {
 
         decoded.records.forEach(record => insertRecord(imei, record));
         console.log(`Saved ${decoded.records.length} record(s) to database`);
+        for (const record of decoded.records) {
+          await sendTelemetry(model, record.mappedIo, record.gps);
+        }
 
         const ack = Buffer.alloc(4);
         ack.writeUInt32BE(decoded.numberOfData1, 0);

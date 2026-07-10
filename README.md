@@ -58,7 +58,7 @@ gh5200-telemetry-server/
 ## Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/gh5200-telemetry-server.git
+git clone https://github.com/Engjell02/GH5200-telemetry-server.git
 cd gh5200-telemetry-server
 npm install
 ```
@@ -114,7 +114,3 @@ All decoded records are saved to a local SQLite database (`gh5200.db`), in a `te
 - [x] Device model identification + IO mapping
 - [ ] Real GH5200 hardware integration
 - [ ] Optional: forward decoded data to ThingsBoard or another platform
-
-## License
-
-MIT (or your choice)

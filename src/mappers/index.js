@@ -14,8 +14,9 @@ function mapIoElements(model, rawIo) {
     const entry = mapper ? mapper[id] : null;
 
     if (entry) {
-      mapped[entry.name] = typeof rawValue === "number" ? rawValue * entry.multiplier : rawValue;
-    } else {
+      mapped[entry.name] = typeof rawValue === "number"
+        ? Math.round(rawValue * entry.multiplier * 1000) / 1000
+        : rawValue;    } else {
       mapped[id] = rawValue;
     }
   }
